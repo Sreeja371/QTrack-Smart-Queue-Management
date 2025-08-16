@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Token Management – QTrack Admin</title>
+  <link rel="stylesheet" href="css/adminDashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">QTrack</h2>
+      <ul class="nav-links">
+        <li><a href="adminDashboard.html">Dashboard</a></li>
+        <li><a href="manageQueues.html">Manage Queues</a></li>
+        <li><a href="tokenManagement.html" class="active">Token Management</a></li>
+        <!---<li><a href="#">User Management</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">System Logs</a></li>--->
+        <li><a href="#">Settings</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Token Management</h1>
+          <p>View and manage active tokens and queue positions.</p>
+        </div>
+        <div class="filter-controls">
+          <select id="statusFilter" class="filter-select">
+            <option value="all">All Tokens</option>
+            <option value="active">Active</option>
+            <option value="waiting">Waiting</option>
+            <option value="called">Called</option>
+          </select>
+          <select id="queueFilter" class="filter-select">
+            <option value="all">All Queues</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Tokens Grid -->
+      <section class="tokens-section">
+        <div id="tokensGrid" class="tokens-grid">
+          <!-- Token cards will be injected here via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- OTP Modal -->
+  <div id="otpModal" class="modal">
+    <div class="modal-content otp-modal">
+      <span class="close" onclick="closeOtpModal()">&times;</span>
+      <div class="otp-header">
+        <h2>Token Verification</h2>
+        <p>Verify token <span id="tokenNumber" class="token-highlight"></span></p>
+      </div>
+
+      <form id="otpForm" class="otp-form">
+        <div class="otp-input-section">
+          <label for="otpInput">Enter OTP provided by token holder:</label>
+          <input type="text" id="otpInput" name="otp" placeholder="Enter 6-digit OTP" maxlength="6" required />
+          <small class="otp-help">Ask the token holder to provide their 6-digit code</small>
+        </div>
+
+        <div class="otp-actions">
+          <button type="button" class="cancel-btn" onclick="closeOtpModal()">Cancel</button>
+          <button type="submit" class="verify-otp-btn">Verify OTP</button>
+        </div>
+      </form>
+
+      <div id="otpMessage" class="otp-message" style="display: none;">
+        <div class="message-content">
+          <span class="message-icon"></span>
+          <span class="message-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    function openOtpModal(tokenNumber) {
+      document.getElementById('tokenNumber').textContent = tokenNumber;
+      document.getElementById('otpModal').style.display = 'flex';
+      document.getElementById('otpInput').focus();
+    }
+
+    function closeOtpModal() {
+      document.getElementById('otpModal').style.display = 'none';
+      document.getElementById('otpForm').reset();
+      document.getElementById('otpMessage').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('otpModal');
+      if (event.target === modal) {
+        closeOtpModal();
+      }
+    }
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/tokenManagement.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+</body>
+</html>

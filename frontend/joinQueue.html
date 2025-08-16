@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QTrack - Join Queue</title>
+    <link rel="stylesheet" href="css/joinQueue.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 class="logo">QTrack</h2>
+            <ul class="nav-links">
+                <li><a href="userDashboard.html">User Dashboard</a></li>
+                <li><a href="joinQueue.html"  class="active">Join Queue</a></li>
+                <li><a href="myTokens.html">My Tokens</a></li>
+                <li><a href="notificationsPage.html">Notifications</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search queues..." id="searchInput">
+                </div>
+                <div class="user-info">
+                    <div class="notification-badge">
+                        <span>🔔</span>
+                        <span class="badge-count">3</span>
+                    </div>
+                    <div class="user-avatar">U</div>
+                    <span>User Name</span>
+                </div>
+            </div>
+
+            <!-- Page Title -->
+            <h1 class="page-title">Join Queue</h1>
+            <p class="page-subtitle">Choose from available queues and join instantly</p>
+
+            <!-- Queues Grid -->
+            <div class="queues-grid" id="queuesGrid">
+                <!-- Queue cards will be dynamically generated here -->
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loadingState">
+                <div class="spinner"></div>
+                <p>Loading available queues...</p>
+            </div>
+
+            <!-- Waiting Room -->
+            <div class="waiting-room" id="waitingRoom">
+                <div class="success-icon">✓</div>
+                <h2 class="waiting-title">Successfully Joined Queue!</h2>
+                <p>You have been added to the queue and will be notified when it's your turn.</p>
+                
+                <div class="token-info">
+                    <div class="token-number" id="tokenNumber">A-123</div>
+                    <div class="token-label">Your Token Number</div>
+                </div>
+
+                <div class="otp-section">
+                    <div class="otp-title">Verification OTP</div>
+                    <div class="otp-code" id="otpCode">1234</div>
+                    <p style="font-size: 12px; color: #a16207; margin-top: 8px;">Show this OTP when your token is called</p>
+                </div>
+
+                <div class="queue-info">
+                    <div class="info-item">
+                        <div class="info-value" id="positionInQueue">5</div>
+                        <div class="info-label">People Ahead</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-value" id="estimatedWait">~15</div>
+                        <div class="info-label">Minutes Wait</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-value" id="currentToken">A-118</div>
+                        <div class="info-label">Current Token</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="backToQueuesBtn">Join Another Queue</button>
+                    <button class="btn-danger" id="cancelTokenBtn">Cancel Token</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Queue Details -->
+    <div class="modal" id="queueModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+            <h2 id="modalQueueName">Queue Name</h2>
+            <p id="modalQueueLocation">Location</p>
+            <p id="modalQueueDescription">Description</p>
+            
+            <div class="queue-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="modalCurrentToken">A-50</span>
+                    <span class="stat-label">Current Token</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="modalWaitingCount">25</span>
+                    <span class="stat-label">Waiting</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="modalEstimatedWait">~30</span>
+                    <span class="stat-label">Minutes</span>
+                </div>
+            </div>
+
+            <form class="join-form" id="joinForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name*</label>
+                    <input type="text" class="form-input" id="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Contact Number*</label>
+                    <input type="tel" class="form-input" id="contactNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address*</label>
+                    <input type="email" class="form-input" id="emailAddress" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notification Preference*</label>
+                    <select class="form-select" id="notificationMethod" required>
+                        <option value="">Choose notification method</option>
+                        <option value="sms">SMS</option>
+                        <option value="email">Email</option>
+                        <option value="web">Web Notification</option>
+                        <option value="both">SMS & Email</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notification Threshold</label>
+                    <div class="threshold-container">
+                        <input type="number" class="form-input threshold-input" id="notificationThreshold" 
+                               value="5" min="1" max="10">
+                        <span class="threshold-text">tokens before your turn</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-join" id="joinBtn">
+                    Join Queue
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/joinQueue.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+
+</body>
+</html>

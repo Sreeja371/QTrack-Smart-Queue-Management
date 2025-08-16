@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QTrack – User Dashboard</title>
+  <link rel="stylesheet" href="css/userDashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">QTrack</h2>
+      <ul class="nav-links">
+        <li><a href="userDashboard.html" class="active">Dashboard</a></li>
+        <li><a href="joinQueue.html">Join Queue</a></li>
+        <li><a href="myTokens.html">My Tokens</a></li>
+        <li><a href="notificationsPage.html">Notifications</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+  
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Welcome back, User!</p>
+        </div>
+        <div class="user-info">
+          <span class="user-badge">User Name</span>
+        </div>
+      </header>
+
+      <section class="summary-cards">
+        <div class="card">
+          <h3>Active Tokens</h3>
+          <p id="activeTokens">0</p>
+        </div>
+        <div class="card">
+          <h3>Completed</h3>
+          <p id="completed">0</p>
+        </div>
+        <div class="card">
+          <h3>Cancelled</h3>
+          <p id="cancelled">0</p>
+        </div>
+        <div class="card">
+          <h3>No-Shows</h3>
+          <p id="noShows">0</p>
+        </div>
+      </section>
+
+      <section class="queue-status-section">
+        <h2>Test Results</h2>
+          <div class="queue-status-container" id="activeQueueContainer">
+            
+
+<section class="queue-status-section">
+  <h2>Your Active Queue Status</h2>
+  <div class="queue-status-container" id="activeQueueContainer">
+          <div class="queue-details hidden" id="queueDetails">
+            <h3 id="queueName">Queue Name</h3>
+            <p><strong>Token Number:</strong> <span id="tokenNumber">A-123</span></p>
+            <p><strong>People Ahead:</strong> <span id="tokensAway">0</span></p>
+            <p><strong>Estimated Wait:</strong> <span id="estimatedWait">~10 minutes</span></p>
+            <p id="otpBlock" style="display: none;"><strong>OTP:</strong> <span id="otpCode">1234</span></p>
+          </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">📋</div>
+    <p>You don't have any active tokens</p>
+    <a href="joinQueue.html" class="primary-btn">Join a Queue</a>
+  </div>
+</div>
+
+      </section>
+    </main>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('Service Worker registered'))
+      .catch(err => console.error('SW registration failed:', err));
+    }
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/userDashboard.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+</body>
+</html>

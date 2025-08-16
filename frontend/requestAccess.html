@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Access – QTrack</title>
+  <link rel="stylesheet" href="css/requestAccess.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="access-container">
+    <div class="form-box">
+      <h1>Request Access</h1>
+      <p>If you're a hospital, clinic, or business interested in using QTrack, please fill out this form and we'll get back to you shortly.</p>
+      <form id="accessForm">
+        <div class="form-group">
+          <label for="orgName">Organization Name</label>
+          <input type="text" id="orgName" name="orgName" required />
+        </div>
+        <div class="form-group">
+          <label for="contactName">Contact Person</label>
+          <input type="text" id="contactName" name="contactName" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your requirements..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Request</button>
+        <div id="formSuccess" class="form-success" style="display:none;">Request submitted successfully!</div>
+        <div id="formError" class="form-error" style="display:none;">Something went wrong. Please try again later.</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('accessForm');
+    const successBox = document.getElementById('formSuccess');
+    const errorBox = document.getElementById('formError');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        orgName: form.orgName.value,
+        contactName: form.contactName.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        message: form.message.value
+      };
+
+      try {
+        const res = await fetch('/api/access-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          successBox.style.display = 'block';
+          errorBox.style.display = 'none';
+          form.reset();
+        } else {
+          errorBox.style.display = 'block';
+          successBox.style.display = 'none';
+        }
+      } catch {
+        errorBox.style.display = 'block';
+        successBox.style.display = 'none';
+      }
+    });
+  </script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/notifications.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+</body>
+</html>

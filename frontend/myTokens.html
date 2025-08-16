@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Tokens – QTrack</title>
+  <link rel="stylesheet" href="css/myTokens.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 class="logo">QTrack</h2>
+            <ul class="nav-links">
+                <li><a href="userDashboard.html">User Dashboard</a></li>
+                <li><a href="joinQueue.html">Join Queue</a></li>
+                <li><a href="myTokens.html" class="active">My Tokens</a></li>
+                <li><a href="notificationsPage.html">Notifications</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+        
+
+    <main class="main-content">
+      <header class="header">
+        <h1 class="page-title">My Tokens</h1>
+        <p class="page-subtitle">Below are your active queue entries:</p>
+      </header>
+
+      <section id="tokensContainer" class="token-list">
+        <!-- Dynamic token entries will be injected by myTokens.js -->
+        </section>
+
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/myTokens.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+</body>
+</html>

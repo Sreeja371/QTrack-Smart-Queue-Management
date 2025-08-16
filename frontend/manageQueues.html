@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Queues – QTrack Admin</title>
+  <link rel="stylesheet" href="css/adminDashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">QTrack</h2>
+      <ul class="nav-links">
+        <li><a href="adminDashboard.html">Dashboard</a></li>
+        <li><a href="manageQueues.html" class="active">Manage Queues</a></li>
+        <li><a href="tokenManagement.html">Token Management</a></li>
+        <!---<li><a href="#">User Management</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">System Logs</a></li>--->
+        <li><a href="#">Settings</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Manage Queues</h1>
+          <p>Create, edit, and delete queues from here.</p>
+        </div>
+        <button id="createQueueBtn" class="primary-btn">+ Create Queue</button>
+      </header>
+
+      <section>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Prefix</th>
+              <th>Limit</th>
+              <th>Address</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody">
+            <tr><td colspan="6">Loading queues...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create Queue Modal -->
+  <div id="createQueueModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Create Queue</h2>
+      <form id="createQueueForm">
+        <label>Name</label>
+        <input type="text" name="name" required />
+
+        <label>Limit</label>
+        <input type="number" name="limit" required min="1" />
+
+        <label>Prefix (optional)</label>
+        <input type="text" name="prefix" />
+
+        <label>Address (optional)</label>
+        <input type="text" name="address" />
+
+
+        <button type="submit">Create Queue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Queue Modal -->
+  <div id="editQueueModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Edit Queue</h2>
+      <form id="editQueueForm">
+        <input type="hidden" name="queueId" />
+
+        <label>Name</label>
+        <input type="text" name="name" required />
+
+        <label>Limit</label>
+        <input type="number" name="limit" required min="1" />
+
+        <label>Prefix (optional)</label>
+        <input type="text" name="prefix" />
+
+        <label>Address (optional)</label>
+        <input type="text" name="address" />
+
+        <button type="submit">Update Queue</button>
+      </form>
+    </div>
+  </div>
+  <script>
+  console.log("Inline script loaded ✅");
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/notifications.js"></script>
+<script src="js/manageQueues.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QTrack – Admin Dashboard</title>
+  <link rel="stylesheet" href="css/adminDashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">QTrack</h2>
+      <ul class="nav-links">
+        <li><a href="adminDashboard.html" class="active">Dashboard</a></li>
+        <li><a href="manageQueues.html">Manage Queues</a></li>
+        <li><a href="tokenManagement.html">Token Management</a></li>
+        <!---<li><a href="#">User Management</a></li>
+        <li><a href="#">Reports</a></li>
+        <li><a href="#">System Logs</a></li>--->
+        <li><a href="#">Settings</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="dashboard-header">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back, Admin!</p>
+        </div>
+        <div class="user-info">
+          <span class="user-badge">Admin User</span>
+        </div>
+      </header>
+
+      <section class="summary-cards">
+  <div class="card">
+    <h3>Active Queues</h3>
+    <p id="activeQueues">—</p>
+  </div>
+  <div class="card">
+    <h3>Active Users</h3>
+    <p id="activeUsers">—</p>
+  </div>
+  <div class="card">
+    <h3>Active Tokens</h3>
+    <p id="activeTokens">—</p>
+  </div>
+  <div class="card">
+    <h3>No-Shows Today</h3>
+    <p id="noShowsToday">—</p>
+  </div>
+</section>
+
+
+      <section class="empty-dashboard-message">
+        <p style="text-align: center; margin-top: 50px; color: #777;">
+          Select a section from the sidebar to manage your system.
+        </p>
+      </section>
+    </main>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/adminDashboard.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('Service Worker registered:', reg.scope))
+      .catch(err => console.error('Service Worker registration failed:', err));
+  }
+</script>
+
+</body>
+</html>

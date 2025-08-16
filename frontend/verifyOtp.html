@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify OTP - QTrack</title>
+  <link rel="stylesheet" href="css/verifyOtp.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <div class="container">
+    <div class="login-container">
+      <div class="login-header">
+        <a href="index.html" class="logo"><h1 style="color: #0066cc;">QTrack</h1></a>
+        <p>Verify Your Account</p>
+      </div>
+
+      <div class="form-container">
+        <h2 style="color: #2c3e50;">Enter OTP</h2>
+        <p class="form-subtitle">We sent a 6-digit code to your email</p>
+
+        <form id="verifyOtpForm">
+          <div class="form-group">
+            <div class="input-group">
+              <i class="fas fa-key" style="color: #0066cc;"></i>
+              <input 
+                type="text" 
+                id="otp" 
+                class="otp-input" 
+                placeholder="Enter 6-digit OTP" 
+                required 
+                maxlength="6" 
+                pattern="\d{6}" 
+                title="Please enter exactly 6 digits"
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="login-btn">Verify</button>
+        </form>
+
+        <div class="signup-link">
+          Didn't receive code? <a href="#" id="resendOtp" style="color: #0066cc;">Resend OTP</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="login-image">
+      <div class="overlay"></div>
+      <div class="login-content">
+        <h2>Secure Verification</h2>
+        <p>Enter the 6-digit code sent to your registered email</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+  </script>
+  <script src="js/verifyOtp.js"></script>
+</body>
+</html>

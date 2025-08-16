@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - QTrack</title>
+    <link rel="stylesheet" href="css/notificationPage.css" />
+   
+</head>
+<body>
+    <div class="connection-status" id="connection-status">🔄 Connecting...</div>
+    
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2 class="logo">QTrack</h2>
+            <ul class="nav-links">
+                <li><a href="userDashboard.html">User Dashboard</a></li>
+                <li><a href="joinQueue.html">Join Queue</a></li>
+                <li><a href="myTokens.html">My Tokens</a></li>
+                <li><a href="notificationsPage.html"  class="active">Notifications</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+        </div>
+
+        <main class="main-content">
+            <div class="content-header">
+                <div>
+                    <h1 class="page-title">Notifications</h1>
+                    <p class="header-subtitle">Stay updated with your queue status and important alerts</p>
+                </div>
+            </div>
+
+            <div class="notifications-container">
+                <div class="notifications-header">
+                    <h2 class="notifications-title">Your Notifications</h2>
+                    <button class="mark-all-read" onclick="markAllAsRead()">Mark All as Read</button>
+                </div>
+
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="unread">Unread</button>
+                    <button class="filter-tab" data-filter="queue">Queue Updates</button>
+                    <button class="filter-tab" data-filter="system">System</button>
+                </div>
+
+                <ul class="notifications-list" id="notifications-list">
+                    <!-- Notifications will be loaded here dynamically -->
+                </ul>
+                
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="48" height="48">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <p>No notifications to display</p>
+                    <small>When you join queues or receive updates, they'll appear here</small>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Include Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    <!-- Include our notification manager -->
+    <script src="js/notifications.js"></script>
+    
+    <script>
+        // Legacy functions for backward compatibility
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+
+        // Additional page-specific initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading indicator
+            const loadingIndicator = document.createElement('div');
+            loadingIndicator.innerHTML = `
+                <div style="text-align: center; padding: 40px; color: #666;">
+                    <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    <p style="margin-top: 16px;">Loading notifications...</p>
+                </div>
+            `;
+            loadingIndicator.style.cssText = `
+                @keyframes spin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                }
+            `;
+            
+            const notificationsList = document.getElementById('notifications-list');
+            if (notificationsList) {
+                notificationsList.appendChild(loadingIndicator);
+            }
+        });
+    </script>
+</body>
+</html>
